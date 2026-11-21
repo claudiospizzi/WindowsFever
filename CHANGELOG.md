@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is mainly based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+* Fixed: Fix file explorer namespace target property checks (Get-FileExplorerNamespace)
+
 ## 1.3.0 - 2026-06-19
 
 * Added: Host entry commands

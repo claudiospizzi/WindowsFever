@@ -72,12 +72,12 @@ function Get-FileExplorerNamespace
             $initPropertyBag = Get-ItemProperty "HKCU:\SOFTWARE\Classes\CLSID\{$namespaceId}\Instance\initPropertyBag"
 
             # Based on the property bag definition, use the corresponding type
-            if ($null -ne $initPropertyBag.TargetKnownFolder)
+            if ($null -ne $initPropertyBag -and $initPropertyBag.PSObject.Properties.Name -contains 'TargetKnownFolder' -and $null -ne $initPropertyBag.TargetKnownFolder)
             {
                 $targetType  = 'KnownFolder'
                 $targetValue = $initPropertyBag.TargetKnownFolder
             }
-            elseif ($null -ne $initPropertyBag.TargetFolderPath)
+            elseif ($null -ne $initPropertyBag -and $initPropertyBag.PSObject.Properties.Name -contains 'TargetFolderPath' -and $null -ne $initPropertyBag.TargetFolderPath)
             {
                 $targetType  = 'FolderPath'
                 $targetValue = $initPropertyBag.TargetFolderPath
